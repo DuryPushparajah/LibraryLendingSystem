@@ -4,10 +4,10 @@ public class Member {
     private Long id;
     private String name;
     private String email;
-    private String membershipTier;
+    private MemberTier membershipTier;
 
     public Member(Long id, String name, String email,
-                  String membershipTier) {
+                  MemberTier membershipTier) {
         this.id = id;
         this.name = name;
         this.email = email;
@@ -25,7 +25,7 @@ public class Member {
         return email;
     }
 
-    public String getMembershipTier() {
+    public MemberTier getMembershipTier() {
         return membershipTier;
     }
 
@@ -41,7 +41,7 @@ public class Member {
         this.email = email;
     }
 
-    public void setMembershipTier(String membershipTier) {
+    public void setMembershipTier(MemberTier membershipTier) {
         this.membershipTier = membershipTier;
     }
 }
