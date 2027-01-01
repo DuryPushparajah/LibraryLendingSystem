@@ -1,11 +1,28 @@
 package com.coursework.library.model;
 
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.PROPERTY,
+        property = "itemType"
+)
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = Book.class, name = "Book"),
+        @JsonSubTypes.Type(value = DVD.class, name = "DVD"),
+        @JsonSubTypes.Type(value = Journal.class, name = "Journal")
+})
 public abstract class LibraryItem {
 
     private String itemId;
     private String title;
     private String author;
     private boolean available;
+
+    // Required by Jackson during JSON deserialization
+    protected LibraryItem() {
+    }
 
     public LibraryItem(String itemId, String title, String author) {
         this.itemId = itemId;
@@ -48,3 +65,4 @@ public abstract class LibraryItem {
 
     public abstract String getItemType();
 }
+

@@ -7,13 +7,11 @@ import java.util.Optional;
 
 public interface LoanRepository {
 
+    Loan save(Loan loan);
+
     List<Loan> findAll();
 
     Optional<Loan> findById(Long loanId);
-
-    Loan save(Loan loan);
-
-    void deleteById(Long loanId);
 
     List<Loan> findByMemberId(Long memberId);
 
