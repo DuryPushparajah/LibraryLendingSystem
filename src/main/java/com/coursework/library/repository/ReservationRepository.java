@@ -1,0 +1,18 @@
+
+package com.coursework.library.repository;
+
+import com.coursework.library.model.Reservation;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface ReservationRepository {
+
+    Reservation save(Reservation reservation);
+
+    List<Reservation> findAll();
+
+    Optional<Reservation> findById(Long reservationId);
+
+    List<Reservation> findByMemberId(Long memberId);
+}
