@@ -1,3 +1,4 @@
+
 package com.coursework.library.service;
 
 import com.coursework.library.model.Loan;
@@ -53,7 +54,7 @@ public class LoanService {
             }
         }
 
-        // Rule 3: Enforce Variant B membership tier limit
+        // Rule 3: Enforce membership tier loan limit
         long activeLoanCount =
                 loanRepository.countActiveLoansByMemberId(member.getId());
 
@@ -84,6 +85,9 @@ public class LoanService {
                 borrowDate,
                 dueDate
         );
+
+        // Mark the library item as unavailable
+        libraryItem.setAvailable(false);
 
         // Save the loan
         return loanRepository.save(loan);
@@ -121,7 +125,11 @@ public class LoanService {
                     "This loan has already been returned.");
         }
 
+        // Mark the loan as returned
         loan.markAsReturned();
+
+        // Mark the library item as available again
+        loan.getLibraryItem().setAvailable(true);
 
         return loanRepository.save(loan);
     }
